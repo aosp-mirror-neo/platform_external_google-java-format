@@ -103,4 +103,10 @@ public class ModifierOrdererTest {
             .getText();
     assertThat(output).contains("public\n  static int a;");
   }
+
+  @Test
+  public void sealedClass() throws FormatterException {
+    assertThat(ModifierOrderer.reorderModifiers("non-sealed sealed public").getText())
+        .isEqualTo("public sealed non-sealed");
+  }
 }
